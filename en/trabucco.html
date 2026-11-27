@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bartolomeolodife.goatcounter.com; font-src 'self'; connect-src 'self' blob: data: https://bartolomeolodife.goatcounter.com; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trabucco | Bartolomeo Lodi-Fè</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout: come la pagina di Folia. Testa e piede con filetto, corpo su griglia a 12 (testo 3, oggetto 6, legenda 3). Tema unico chiaro. */
@@ -176,9 +176,9 @@ html,body{height:auto}
   </footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="../js/vendor/three.min.js"></script>
+<script src="../js/vendor/OrbitControls.js"></script>
+<script src="../js/vendor/GLTFLoader.js"></script>
 <script src="../models/meshopt_decoder.js"></script>
 <script>
 (function(){
@@ -453,6 +453,6 @@ html,body{height:auto}
 })();
 </script>
 <script src="../site.js?v=56"></script>
-<script data-goatcounter="https://bartolomeolodife.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://bartolomeolodife.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
