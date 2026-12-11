@@ -260,7 +260,13 @@ let ac,master,playing=false,station=0,next=0,step=0,timer;
 const ST=[{name:'Porticato — Diggiez, anteprima',bpm:126},{name:'Porticato — Born 2 B Funky, anteprima',bpm:110}];
 const track=document.getElementById('track'),playB=document.getElementById('play');
 let noiseBuf;
-function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.45;master.connect(ac.destination);
+let lp,keep;
+/* iOS: con il tasto silenzioso attivo WebAudio resta muto; un <audio> muto in loop e audioSession=playback lo sbloccano */
+function silentWav(){const n=800,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!keep){keep=new Audio(silentWav());keep.loop=true;keep.setAttribute('playsinline','');}keep.play().catch(()=>{});
+ if(ac){ac.resume();const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}}
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;lp.Q.value=.5;master.connect(lp).connect(ac.destination);
  noiseBuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
 function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(master);o.start(t);o.stop(t+.4)}
 function noise(t,f,dur,v,type){const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;fl.type=type;fl.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl).connect(g).connect(master);s.start(t);s.stop(t+dur+.02)}
@@ -270,10 +276,17 @@ function sched(){const spb=60/ST[station].bpm/4;while(next<ac.currentTime+.12){c
  if(station===0){if(s%4===0)kick(t);if(s%4===2){noise(t,8000,.05,.25,'highpass');bass(t,55,.18,.35,300+200*Math.sin(step/9))}if(s%2===1)noise(t,9000,.02,.08,'highpass')}
  else{if(s===0||s===10)kick(t);if(s===4||s===12)noise(t,1500,.18,.5,'bandpass');noise(t+(s%2?spb*.18:0),9000,.03,.09,'highpass');if(FUNK[s])bass(t,FUNK[s],.22,.4,900)}
  next+=spb;step++}}
-function start(){initAudio();ac.resume();next=ac.currentTime+.05;clearInterval(timer);timer=setInterval(sched,25);playing=true;playB.textContent='Ferma la musica'}
+function start(){initAudio();unlock();next=ac.currentTime+.05;clearInterval(timer);timer=setInterval(sched,25);playing=true;playB.textContent='Ferma la musica'}
 function stop(){clearInterval(timer);playing=false;playB.textContent='Fai partire la musica'}
 function setStation(i){station=(i+ST.length)%ST.length;track.classList.add('sw');setTimeout(()=>{track.textContent=ST[station].name;track.classList.remove('sw')},350);step=0;if(!playing)start()}
 playB.onclick=()=>playing?stop():start();
+/* volume e filtro seguono la distanza: in home basso e ovattato, entrando si apre e sale */
+function mixAudio(k){if(!ac)return;const now=ac.currentTime,tv=playing?(entered?.09+.36*k:.09):0,tf=entered?650+17000*k*k:650;master.gain.setTargetAtTime(tv,now,playing?.35:.12);lp.frequency.setTargetAtTime(tf,now,.4)}
+/* in home la musica parte bassa al primo tocco (i browser non permettono di farla partire da sola) */
+window.__au=()=>({playing,entered,intro,g:master&&master.gain.value,f:lp&&lp.frequency.value,s:ac&&ac.state});
+function homeAudio(){if(entered||playing)return;try{start()}catch(e){}}
+try{initAudio();if(ac.state==='running')start();else ac.resume().then(()=>{if(ac.state==='running'&&!playing&&!entered)start()}).catch(()=>{})}catch(e){}
+['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,homeAudio,{passive:true}));
 
 /* ---------- scena 3D: notte realistica ---------- */
 const canvas=document.getElementById('scene');
@@ -740,7 +753,8 @@ function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
  if(fly){fly.t+=dt;const k=ease(Math.min(1,fly.t/fly.dur));cam.position.copy(fly.pc.getPoint(k));cam.lookAt(fly.lc.getPoint(k));if(fly.t>=fly.dur){const d=fly.done;fly=null;thT=th;yawT=yaw;d&&d()}}
  else if(camMode==='in'&&here){const pl=PLACES[here];if(!drag){yawT+=yawVel*dt;yawVel*=Math.exp(-dt*3);yawT+=Math.sin(t*.25)*dt*.025}yaw+=(yawT-yaw)*sm;cam.position.copy(pl.pos);const lk=lookOf(pl);lk.x+=sptx*.18;lk.y-=spty*.12;cam.lookAt(lk)}
  else{if(entered)intro=Math.min(1,intro+dt/5);if(!drag){thT+=thVel*dt+dt*(entered?.025:.05);thVel*=Math.exp(-dt*3)}th+=(thT-th)*sm;phi+=(phiT-phi)*sm;
-  const k=ease(intro);const cp=orbitPos(rad+(78-rad)*(1-k),phi+(.62-phi)*(1-k)+spty*.012);cam.position.copy(cp);const tg=target.clone();tg.x+=sptx*.5;cam.lookAt(tg)}
+  const k=ease(intro);mixAudio(k);const cp=orbitPos(rad+(78-rad)*(1-k),phi+(.62-phi)*(1-k)+spty*.012);cam.position.copy(cp);const tg=target.clone();tg.x+=sptx*.5;cam.lookAt(tg)}
+ if(camMode!=='out'||fly)mixAudio(1);
  const dest=fly&&fly.dest&&fly.t/fly.dur>.6?fly.dest:(camMode==='in'?here:null),E=dest&&PLACES[dest].env||[1.2,.8,.7,.7,.22],kk=1-Math.exp(-dt*2.2);
  R.toneMappingExposure+=(E[0]-R.toneMappingExposure)*kk;if(bloom)bloom.strength+=(E[1]-bloom.strength)*kk;hemi.intensity+=(E[2]-hemi.intensity)*kk;moon.intensity+=(E[3]-moon.intensity)*kk;tipiM.emissiveIntensity+=(E[4]-tipiM.emissiveIntensity)*kk;
  const vis=camMode==='out'&&entered;if(vis!==skyVis){skyVis=vis;skyEl.classList.toggle('off',!vis);if(vis&&!skyEl.classList.contains('on'))setTimeout(()=>skyEl.classList.add('on'),1600)}labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
@@ -753,8 +767,8 @@ const introEl=document.getElementById('intro'),cdEl=document.getElementById('cd'
 const NY=new Date(2027,0,1,0,0,0);const p2=n=>String(n).padStart(2,'0');
 function cd(){const ms=NY-new Date();if(ms<=0){cdEl.textContent='Buon 2027';return}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,se=Math.floor(ms/1e3)%60;cdEl.textContent=`${d}g ${p2(h)}:${p2(m)}:${p2(se)}`}
 cd();setInterval(cd,1000);
-function enter(){if(entered)return;introEl.classList.add('out');setTimeout(()=>{entered=true},700);try{start()}catch(e){stop()}}
-introEl.addEventListener('click',enter);introEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
+function enter(){if(entered)return;introEl.classList.add('out');setTimeout(()=>{entered=true},700);try{if(!playing)start();else unlock()}catch(e){stop()}}
+introEl.addEventListener('click',e=>{if(!e.target.closest('.go')&&!wasPlaying)return;enter()});let wasPlaying=false;introEl.addEventListener('pointerdown',()=>{wasPlaying=playing},true);introEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
 }
 </script>
 </body>
