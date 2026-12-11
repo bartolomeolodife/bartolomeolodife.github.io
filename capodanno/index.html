@@ -129,7 +129,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 </style>
 <canvas id="scene" aria-label="Spazio 3D della casa: piscina, porticato, tenda"></canvas>
 <div id="labels"></div>
-<div id="sky" aria-label="Il concetto della festa"><p><span class="ln"><span>Due collettivi, due modi di ballare.</span></span><span class="ln"><span>Sotto il porticato la techno di Diggiez,</span></span><span class="ln"><span>nella tenda il funk di Born 2 B Funky.</span></span><span class="ln"><span>A mezzanotte, tutti a bordo piscina.</span></span></p></div>
+<div id="sky" class="off"></div>
 <header id="top">
   <span class="t">Capodanno 2027</span>
   <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button><button data-go="piscina">Programma</button><button data-go="iscrizione">Iscriviti</button></nav>
@@ -746,7 +746,7 @@ function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
   const k=ease(intro);const cp=orbitPos(rad+(78-rad)*(1-k),phi+(.62-phi)*(1-k)+spty*.012);cam.position.copy(cp);const tg=target.clone();tg.x+=sptx*.5;cam.lookAt(tg)}
  const dest=fly&&fly.dest&&fly.t/fly.dur>.6?fly.dest:(camMode==='in'?here:null),E=dest&&PLACES[dest].env||[1.2,.8,.7,.7,.22],kk=1-Math.exp(-dt*2.2);
  R.toneMappingExposure+=(E[0]-R.toneMappingExposure)*kk;if(bloom)bloom.strength+=(E[1]-bloom.strength)*kk;hemi.intensity+=(E[2]-hemi.intensity)*kk;moon.intensity+=(E[3]-moon.intensity)*kk;tipiM.emissiveIntensity+=(E[4]-tipiM.emissiveIntensity)*kk;
- const vis=camMode==='out'&&entered;if(vis!==skyVis){skyVis=vis;skyEl.classList.toggle('off',!vis);if(vis&&!skyEl.classList.contains('on'))setTimeout(()=>skyEl.classList.add('on'),1600)}labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
+ const vis=camMode==='out'&&entered;labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
  draw();if(vis)placeLabels(dt);placeHots();requestAnimationFrame(loop)}
 loop();
 
