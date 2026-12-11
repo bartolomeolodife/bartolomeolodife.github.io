@@ -129,7 +129,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 </style>
 <canvas id="scene" aria-label="Spazio 3D della casa: piscina, porticato, tenda"></canvas>
 <div id="labels"></div>
-<div id="sky" aria-label="Il concetto della festa"><p><span class="ln"><span>Dalla disco house alla techno,</span></span><span class="ln"><span>dal digitale al vinile.</span></span><span class="ln"><span>Ottanta nomi, scelti con cura:</span></span><span class="ln"><span>chi ascolta, chi crea, chi resta fino all’alba.</span></span></p></div>
+<div id="sky" aria-label="Il concetto della festa"><p><span class="ln"><span>From disco house to techno,</span></span><span class="ln"><span>from digital to vinyl.</span></span><span class="ln"><span>Records chosen like the guests: with care.</span></span></p></div>
 <header id="top">
   <span class="t">Capodanno 2027</span>
   <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button><button data-go="piscina">Programma</button><button data-go="iscrizione">Iscriviti</button></nav>
@@ -427,8 +427,6 @@ const VX=2.55;
 const STN=80,stv=new Float32Array(STN*3),sta=new Float32Array(STN);for(let i=0;i<STN;i++)sta[i]=Math.random();
 const steamG=new THREE.BufferGeometry();steamG.setAttribute('position',new THREE.BufferAttribute(stv,3));
 const steam=new THREE.Points(steamG,new THREE.PointsMaterial({map:soft,size:.32,transparent:true,opacity:.16,depthWrite:false,color:0xffffff}));steam.userData.spot='vinbrule';scene.add(steam);
-for(let i=0;i<=10;i++)add(new THREE.SphereGeometry(.04,8,6),bulbM,-1.9+i*.45,2.25-Math.sin(i/10*Math.PI)*.22,BZ+.45,'bar',false);
-for(const x of[-1.95,2.6])add(new THREE.CylinderGeometry(.03,.03,2.3,6),iron,x,1.15,BZ+.45,'bar');
 const bl=new THREE.PointLight(0xffc88a,1.3,8,1.6);bl.position.set(.3,2.4,BZ-1.2);scene.add(bl);
 
 
