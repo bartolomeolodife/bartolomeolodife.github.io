@@ -105,6 +105,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 #hint{text-align:center;margin-bottom:12px}
 #inside{position:fixed;left:50%;bottom:64px;text-shadow:0 0 12px rgba(0,0,0,.8);transform:translateX(-50%);z-index:5;display:flex;gap:28px;white-space:nowrap;text-shadow:0 0 8px #000}
 #inside[hidden]{display:none}
+#sky{position:fixed;top:clamp(78px,11vh,120px);left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);z-index:3;pointer-events:none;transition:opacity .8s}
+#sky p{margin:0;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:clamp(20px,2.3vw,36px);line-height:1.08;letter-spacing:-.03em;text-shadow:0 0 30px rgba(0,0,0,.6)}
+#sky .ln>span{white-space:nowrap}
+#sky .ln{display:block;overflow:hidden}
+#sky .ln>span{display:block;transform:translateY(110%)}
+#sky.on .ln>span{animation:rise 1.5s cubic-bezier(.19,1,.22,1) forwards}
+#sky.on .ln:nth-child(2)>span{animation-delay:.12s}#sky.on .ln:nth-child(3)>span{animation-delay:.24s}#sky.on .ln:nth-child(4)>span{animation-delay:.36s}
+#sky.off{opacity:0}
+@media(max-width:700px){#sky{top:64px}#sky p{font-size:18px}#sky .ln>span{white-space:normal}}
 #hots{position:fixed;inset:0;pointer-events:none;z-index:5}
 .hot{position:absolute;left:0;top:0;pointer-events:auto;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;opacity:0;transition:opacity .6s}
 .hot.on{opacity:1}
@@ -120,6 +129,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 </style>
 <canvas id="scene" aria-label="Spazio 3D della casa: piscina, porticato, tenda"></canvas>
 <div id="labels"></div>
+<div id="sky" aria-label="Il concetto della festa"><p><span class="ln"><span>Due collettivi, due modi di ballare.</span></span><span class="ln"><span>Sotto il porticato la techno di Diggiez,</span></span><span class="ln"><span>nella tenda il funk di Born 2 B Funky.</span></span><span class="ln"><span>A mezzanotte, tutti a bordo piscina.</span></span></p></div>
 <header id="top">
   <span class="t">Capodanno 2027</span>
   <nav><button data-go="ingresso">Info</button><button data-go="porticato">Line-up</button><button data-go="piscina">Programma</button><button data-go="iscrizione">Iscriviti</button></nav>
@@ -726,7 +736,7 @@ addEventListener('pointerup',e=>{if(drag&&!drag.moved&&e.target===canvas&&camMod
  const h=ray.intersectObjects(scene.children,true).map(i=>spotOf(i.object)).find(Boolean);if(h){if(here&&h===here){if(here!=='bar')open(h);return}open(h)}}drag=null});
 addEventListener('pointermove',e=>{if(drag||camMode!=='in')return;mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(scene.children,true).map(i=>spotOf(i.object)).find(Boolean);canvas.style.cursor=h&&h!==here?'pointer':''});
 
-const clock=new THREE.Clock();let lastT=0;
+const clock=new THREE.Clock();let lastT=0,skyVis=null;const skyEl=document.getElementById('sky');
 function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
  tick(t);sptx+=(ptx-sptx)*Math.min(1,dt*2.5);spty+=(pty-spty)*Math.min(1,dt*2.5);
  const sm=1-Math.exp(-dt*6);
@@ -736,7 +746,7 @@ function loop(){const t=clock.getElapsedTime(),dt=Math.min(.1,t-lastT);lastT=t;
   const k=ease(intro);const cp=orbitPos(rad+(78-rad)*(1-k),phi+(.62-phi)*(1-k)+spty*.012);cam.position.copy(cp);const tg=target.clone();tg.x+=sptx*.5;cam.lookAt(tg)}
  const dest=fly&&fly.dest&&fly.t/fly.dur>.6?fly.dest:(camMode==='in'?here:null),E=dest&&PLACES[dest].env||[1.2,.8,.7,.7,.22],kk=1-Math.exp(-dt*2.2);
  R.toneMappingExposure+=(E[0]-R.toneMappingExposure)*kk;if(bloom)bloom.strength+=(E[1]-bloom.strength)*kk;hemi.intensity+=(E[2]-hemi.intensity)*kk;moon.intensity+=(E[3]-moon.intensity)*kk;tipiM.emissiveIntensity+=(E[4]-tipiM.emissiveIntensity)*kk;
- const vis=camMode==='out'&&entered;labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
+ const vis=camMode==='out'&&entered;if(vis!==skyVis){skyVis=vis;skyEl.classList.toggle('off',!vis);if(vis&&!skyEl.classList.contains('on'))setTimeout(()=>skyEl.classList.add('on'),1600)}labels.style.opacity=vis?1:0;labels.style.display=vis?'block':'none';
  draw();if(vis)placeLabels(dt);placeHots();requestAnimationFrame(loop)}
 loop();
 
