@@ -50,7 +50,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
 .go{justify-self:end;font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.03em;line-height:1;position:relative;padding-bottom:6px}
 .go::after{content:'';position:absolute;left:0;right:0;bottom:0;height:.5px;background:#fff;transform-origin:left;animation:draw 1.2s 2s cubic-bezier(.7,0,.2,1) both}
 .go i{display:inline-block;font-style:normal;transition:transform .5s cubic-bezier(.19,1,.22,1)}
-#intro:hover .go i{transform:translate(6px,4px)}
+#intro:hover .go{opacity:.7}.go{transition:opacity .4s}
 #intro.out .ln>span{animation:leave .9s cubic-bezier(.7,0,.84,0) forwards}
 #intro.out .ln:nth-child(2)>span{animation-delay:.08s}
 #intro.out .meta,#intro.out .hr,#intro.out .ih{transition:opacity .6s;opacity:0}
@@ -73,7 +73,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #fff;
       <span>DJ collective<br>and friends</span>
       <span class="m">22:00 → alba<br>Porticato, tenda, piscina</span>
       <span><span class="m">A mezzanotte mancano</span><span class="cdn" id="cd">—</span></span>
-      <span class="go">Entra <i>↘</i></span>
+      <span class="go">Entra</span>
     </div>
   </div>
 </div>
