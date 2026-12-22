@@ -58,12 +58,12 @@ new IntersectionObserver(function(e,x){if(e[e.length-1].isIntersecting){x.discon
 </section>
 <section class="block grid" id="sito">
 <div class="span3 col"><h2>A dedicated website to explore the research</h2><p class="note">Interactive maps, product sheets, data and sources (in Italian).</p><p class="dn-go"><a href="https://bartolomeolodife.github.io/danese/" target="_blank" rel="noopener">Open the website →</a></p></div>
-<div class="span9"><figure class="dn-vid"><video src="../img/danese/tour.mp4" poster="../img/danese/tour-poster.jpg" muted loop playsinline preload="none" aria-label="A tour of the website"></video><figcaption class="note">A tour of the website</figcaption></figure></div>
+<div class="span9"><figure class="dn-vid"><video src="../img/danese/tour.mp4" data-anim="../img/danese/tour-anim.webp" poster="../img/danese/tour-poster.jpg" muted loop playsinline preload="none" aria-label="A tour of the website"></video><figcaption class="note">A tour of the website</figcaption></figure></div>
 </section>
 <section class="block grid" id="libro">
-<div class="span3 col"><h2>The book</h2><p class="note">15 × 15 cm, 204 pages</p><div class="dn-col"><dl><dt>Title</dt><dd>analisi danese 2026</dd></dl><dl><dt>ISIA Roma Design</dt><dd>a.a. 2026 / 2027</dd><dt>Course</dt><dd>Product Design 3</dd><dt>Professor</dt><dd>Massimiliano Datti</dd></dl><dl><dt>Project by</dt><dd>Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila</dd></dl><dl><dt>Papers</dt><dd>matt coated 150 gsm<br>matt coated 350 gsm, laminated</dd><dt>Binding</dt><dd>covered Swiss binding</dd><dt>Typesetting</dt><dd>Helvetica Light<br>Helvetica Regular<br>Helvetica Bold</dd><dt>Printed at</dt><dd>5m Tipolitografia</dd><dt>Copies</dt><dd>2</dd></dl><dl><dt>The research continues at</dt><dd><a href="https://bartolomeolodife.github.io/danese/" target="_blank" rel="noopener">bartolomeolodife<wbr>.github.io/danese</a></dd></dl></div></div>
+<div class="span3 col"><h2>The book</h2><p class="note">15 × 15 cm, 204 pages</p><div class="dn-col"><dl><div><dt>Title</dt><dd>analisi danese 2026</dd></div></dl><dl><div><dt>ISIA Roma Design</dt><dd>a.a. 2026 / 2027</dd></div><div><dt>Course</dt><dd>Product Design 3</dd></div><div><dt>Professor</dt><dd>Massimiliano Datti</dd></div></dl><dl><div><dt>Project by</dt><dd>Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila</dd></div></dl><dl><div><dt>Papers</dt><dd>matt coated 150 gsm<br>matt coated 350 gsm, laminated</dd></div><div><dt>Binding</dt><dd>covered Swiss binding</dd></div><div><dt>Typesetting</dt><dd>Helvetica Light<br>Helvetica Regular<br>Helvetica Bold</dd></div><div><dt>Printed at</dt><dd>5m Tipolitografia</dd></div><div><dt>Copies</dt><dd>2</dd></div></dl><dl><div><dt>The research continues at</dt><dd><a href="https://bartolomeolodife.github.io/danese/" target="_blank" rel="noopener">bartolomeolodife<wbr>.github.io/danese</a></dd></div></dl></div></div>
 <div class="span9 dn-libro">
-<figure class="dn-vid"><video src="../img/danese/sfoglia.mp4" poster="../img/danese/sfoglia-poster.jpg" muted loop playsinline preload="none" aria-label="Leafing through the book"></video><figcaption class="note">Leafing through the book</figcaption></figure>
+<figure class="dn-vid"><video src="../img/danese/sfoglia.mp4" data-anim="../img/danese/sfoglia-anim.webp" poster="../img/danese/sfoglia-poster.jpg" muted loop playsinline preload="none" aria-label="Leafing through the book"></video><figcaption class="note">Leafing through the book</figcaption></figure>
 <div class="dn-foto"><figure><img src="../img/danese/fronte.webp" width="1440" height="1800" alt="Front cover" loading="lazy" class="zoom"><figcaption class="note">Front cover</figcaption></figure><figure><img src="../img/danese/quarta.webp" width="1440" height="1800" alt="Back cover" loading="lazy" class="zoom"><figcaption class="note">Back cover</figcaption></figure><figure><img src="../img/danese/dorso.webp" width="1440" height="1800" alt="Spine" loading="lazy" class="zoom"><figcaption class="note">Spine</figcaption></figure></div>
 </div>
 </section>
@@ -87,20 +87,25 @@ main .grid>*{min-width:0}
 .dn-intro{position:absolute;inset:0;z-index:5;background:#fff;cursor:pointer;opacity:1;transition:opacity .9s ease}
 .dn-intro.via{opacity:0;pointer-events:none}
 .dn-intro video,.dn-intro img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(1.012)}
-@media (min-width:761px){.dn-intro{display:flex;justify-content:center}.dn-intro video,.dn-intro img{width:auto;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+@media (min-width:761px){.dn-intro{display:flex;justify-content:center}.dn-intro video,.dn-intro img{width:auto;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}}
 .dn-vid{margin:0;display:flex;flex-direction:column;gap:6px}
-.dn-vid video{display:block;width:100%;max-width:560px;aspect-ratio:4/5;background:#000}
+.dn-vid video,.dn-vid img{display:block;width:100%;max-width:560px;aspect-ratio:4/5;background:#000}
 .dn-libro{display:flex;flex-direction:column;gap:48px}
-.dn-col{margin-top:24px;max-width:420px;font-size:var(--s1);line-height:1.4}
-.dn-col dl{display:grid;grid-template-columns:1fr 1.25fr;column-gap:12px;margin:0;padding:8px 0 12px;border-top:.5px solid var(--ink)}
-.dn-col dt,.dn-col dd{margin:0}
+.dn-col{margin-top:24px;font-size:var(--s1);line-height:1.4;border-bottom:.5px solid var(--hair)}
+.dn-col dl{margin:0}
+.dn-col dl>div{display:grid;grid-template-columns:5fr 7fr;column-gap:16px;padding:7px 0;border-top:.5px solid var(--hair)}
+.dn-col dl:first-child>div:first-child{border-top-color:var(--ink)}
+.dn-col dt{margin:0;color:var(--mute)}
+.dn-col dd{margin:0;overflow-wrap:anywhere}
 .dn-foto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .dn-foto figure{margin:0;display:flex;flex-direction:column;gap:6px}
 .dn-foto img{width:100%;height:auto;display:block;cursor:zoom-in;background:#000}
-@media (max-width:760px){main .grid{grid-template-columns:minmax(0,1fr)}.dn-mv,.dn-foto{grid-template-columns:1fr}
+@media (max-width:760px){main .grid{grid-template-columns:minmax(0,1fr)}.dn-mv,.dn-foto{grid-template-columns:1fr}}
 </style>
 <p class="note credit" style="padding:32px 0 8px">Project made with Alessandro dell’Aquila. Product Design 3, prof. Massimiliano Datti, ISIA Roma Design. University project, not an official DANESE MILANO publication.</p>
-<script>(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();p&&p.catch(function(){});}else e.target.pause();});},{threshold:.15});document.querySelectorAll('.dn-vid video').forEach(function(v){v.muted=true;o.observe(v);});})();</script>
+<script>(function(){function anim(v){if(!v.dataset.anim||v.dataset.k)return;v.dataset.k=1;var m=new Image();m.alt=v.getAttribute('aria-label');m.onload=function(){v.replaceWith(m);};m.src=v.dataset.anim;}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(!v.isConnected)return;if(e.isIntersecting){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(x){if(x&&x.name==='NotAllowedError'&&!document.hidden)anim(v);});}else v.pause();});},{threshold:.15});
+document.querySelectorAll('.dn-vid video').forEach(function(v){o.observe(v);});})();</script>
 </main>
 <div class="wrap-next"><section class="next-p" aria-label="Next project"><a class="np-link" href="folia.html"><span class="np-txt"><span class="eyebrow">Next project →</span><span class="np-t">Folia</span><span class="np-c">Product, 2026</span></span><span class="np-pic"><img src="../img/home/c-folia.jpg" alt="" loading="lazy"></span></a><a class="np-all" href="index.html">All projects</a></section></div>
 <footer class="rule bottom"><span>Portfolio 2026</span><span class="mid">Analisi DANESE MILANO 2026</span><span>Bartolomeo Lodi-Fè</span></footer>
